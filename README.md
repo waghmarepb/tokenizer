@@ -3,6 +3,9 @@
 A Chrome extension that shows a black strip above the message box on claude.ai with an
 estimated token count for the draft you are typing.
 
+There is also a [Claude connector](connector/README.md): a panel with its own draft box
+that opens inside a Claude conversation.
+
 ## Install
 
 1. Open `chrome://extensions`.

@@ -1,1 +1,3 @@
 .claude/
+connector/node_modules/
+connector/dist/

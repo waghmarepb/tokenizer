@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenizer</title>
+<style>
+  * { box-sizing: border-box; }
+  /* Paint the whole frame: any gap or transparency can show as a white border. */
+  html, body { margin: 0; padding: 0; background: #17171c; }
+  .panel {
+    background: #17171c; color: #a0a0ab;
+    padding: 10px 12px; font: 11px/1.4 ui-monospace, Consolas, monospace;
+  }
+  .strip { display: flex; align-items: center; gap: 10px; white-space: nowrap; overflow: hidden; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #4cc3ff; flex: none; }
+  .name { color: #fff; }
+  .tokens { color: #fff; font: italic 18px/1 Cambria, "Times New Roman", serif; font-variant-numeric: lining-nums; }
+  .bar { flex: 1; min-width: 24px; height: 3px; background: #33333d; border-radius: 2px; }
+  .fill { height: 100%; width: 0; background: #3b6cff; border-radius: 2px; }
+  textarea {
+    display: block; width: 100%; height: 120px; margin: 10px 0 8px; padding: 8px 10px; resize: vertical;
+    background: #0f0f13; color: #f2f2f5; border: 1px solid #2c2c35; border-radius: 8px;
+    font: 13px/1.5 system-ui, sans-serif;
+  }
+  textarea:focus-visible, button:focus-visible { outline: 2px solid #4cc3ff; outline-offset: 1px; }
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button {
+    background: #26262e; color: #fff; border: 1px solid #3a3a45; border-radius: 6px;
+    padding: 5px 10px; font: inherit; cursor: pointer;
+  }
+  button:disabled { opacity: .4; cursor: default; }
+  button[hidden] { display: none; }
+  .status { color: #fff; }
+  .note { margin-left: auto; }
+  @media (max-width: 480px) { .extra { display: none; } .note { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="strip">
+    <span class="dot"></span><span class="name">tokenizer</span><span>DRAFT</span>
+    <span class="tokens" id="tokens">~0</span><span>tokens</span>
+    <span class="bar"><div class="fill" id="fill"></div></span>
+    <span class="extra" id="share">0% of 200k</span>
+    <span class="extra" id="words">0 words</span>
+    <span class="extra" id="chars">0 chars</span>
+  </div>
+  <textarea id="draft" aria-label="Draft prompt" placeholder="Type or paste your draft here"></textarea>
+  <div class="actions">
+    <button id="copy" type="button" disabled>Copy</button>
+    <button id="send" type="button" disabled hidden>Send to chat</button>
+    <span class="status" id="status" role="status"></span>
+    <span class="note">Estimate for this text only</span>
+  </div>
+</div>
+<script>/*PANEL_SCRIPT*/</script>
+</body>
+</html>
