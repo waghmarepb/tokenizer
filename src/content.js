@@ -6,6 +6,11 @@
   // Reference size for the bar. Real context limits depend on model and plan.
   const REFERENCE_WINDOW = 200000;
 
+  // Strip size, and its gap above the message box, in pixels.
+  const HEIGHT = 28;
+  const GAP = 6;
+  const RESERVED = HEIGHT + GAP;
+
   // claude.ai's markup can change; these are tried in order.
   const EDITOR_SELECTORS = [
     '[data-testid="chat-input"]',
@@ -21,15 +26,16 @@
   shadow.innerHTML = `
     <style>
       .strip {
-        display: flex; align-items: center; gap: 12px; height: 40px;
-        padding: 0 14px; box-sizing: border-box; overflow: hidden;
+        display: flex; align-items: center; gap: 10px; height: ${HEIGHT}px;
+        padding: 0 12px; box-sizing: border-box; overflow: hidden;
         background: #17171c; color: #8b8b96; border: 1px solid #2c2c35;
-        border-radius: 10px; white-space: nowrap;
-        font: 12px ui-monospace, Consolas, monospace;
+        border-radius: 8px; white-space: nowrap;
+        font: 11px/1 ui-monospace, Consolas, monospace;
       }
       .dot { width: 6px; height: 6px; border-radius: 50%; background: #4cc3ff; flex: none; }
       .name { color: #fff; }
-      .tokens { color: #fff; font: italic 20px Georgia, serif; }
+      /* Not Georgia: its low digits make 0 look like the letter o. */
+      .tokens { color: #fff; font: italic 15px/1 Cambria, "Times New Roman", serif; font-variant-numeric: lining-nums; }
       .bar { flex: 1; min-width: 24px; height: 3px; background: #33333d; border-radius: 2px; }
       .fill { height: 100%; width: 0; background: #3b6cff; border-radius: 2px; }
       @container (max-width: 480px) { .extra { display: none; } }
@@ -119,9 +125,9 @@
 
     const card = findCard(editor);
     // Reserve room so the strip does not cover the content above the box.
-    if (card.style.marginTop !== '48px') card.style.marginTop = '48px';
+    if (card.style.marginTop !== RESERVED + 'px') card.style.marginTop = RESERVED + 'px';
     const box = card.getBoundingClientRect();
-    const top = box.top - 48;
+    const top = box.top - RESERVED;
     host.style.display = top < 0 ? 'none' : 'block';
     host.style.left = box.left + 'px';
     host.style.top = top + 'px';
