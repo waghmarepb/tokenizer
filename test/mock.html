@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenizer mock chat</title>
+<style>
+  body { margin: 0; font: 16px system-ui, sans-serif; }
+  main { max-width: 660px; margin: 160px auto; padding: 0 16px; }
+  .card { border: 1px solid #ccc; border-radius: 14px; padding: 14px 16px 48px; }
+  .ProseMirror { outline: none; min-height: 24px; }
+  .ProseMirror p { margin: 0; }
+</style>
+<main>
+  <h1>Mock chat box</h1>
+  <div class="card">
+    <div class="ProseMirror" contenteditable="true" data-testid="chat-input" role="textbox"><p><br class="ProseMirror-trailingBreak"></p></div>
+  </div>
+</main>
+<script src="../src/estimator.js"></script>
+<script src="../src/content.js"></script>

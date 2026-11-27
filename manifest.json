@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Tokenizer",
+  "version": "0.1.0",
+  "description": "Shows an estimated token count for your draft above the message box on claude.ai.",
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["src/estimator.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
